@@ -1,0 +1,395 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: #f5d99b;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+.scene {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    isolation: isolate;
+
+    background: linear-gradient(
+        to bottom,
+        #080b20,
+        #171326,
+        #24150e,
+        #080705
+    );
+
+    animation: skyCycle 24s ease-in-out infinite;
+}
+
+/* Matahari bulat */
+.scene::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+
+    width: min(38vw, 190px);
+    aspect-ratio: 1;
+
+    left: 50%;
+    top: 78%;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #fff8c9 0%,
+        #ffe78a 20%,
+        #ffae45 55%,
+        #ef542d 100%
+    );
+
+    box-shadow:
+        0 0 25px rgba(255, 170, 65, 0.8),
+        0 0 65px rgba(255, 120, 40, 0.5),
+        0 0 120px rgba(255, 90, 30, 0.3);
+
+    transform: translate(-50%, -50%);
+
+    animation: sunMovement 24s ease-in-out infinite;
+}
+
+/* Cahaya matahari */
+.scene::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: radial-gradient(
+        ellipse at 50% 65%,
+        rgba(255, 130, 45, 0.25),
+        transparent 65%
+    );
+
+    animation: skyGlow 24s ease-in-out infinite;
+}
+
+/* Perubahan warna langit */
+@keyframes skyCycle {
+    0%, 100% {
+        background: linear-gradient(
+            to bottom,
+            #080b20,
+            #171326,
+            #24150e,
+            #080705
+        );
+    }
+
+    25% {
+        background: linear-gradient(
+            to bottom,
+            #182d55,
+            #a54d3c,
+            #ed914c,
+            #372018
+        );
+    }
+
+    50% {
+        background: linear-gradient(
+            to bottom,
+            #315b91,
+            #e69b55,
+            #f5bd69,
+            #49301c
+        );
+    }
+
+    75% {
+        background: linear-gradient(
+            to bottom,
+            #382044,
+            #b84f42,
+            #e77b42,
+            #170d18
+        );
+    }
+}
+
+/* Matahari terbit, naik, lalu terbenam */
+
+@keyframes sunMovement {
+    0% {
+        left: -10%;
+        top: 75%;
+        opacity: 0.2;
+        transform: translate(-50%, -50%) scale(0.65);
+    }
+
+    20% {
+        left: 20%;
+        top: 45%;
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    50% {
+        left: 50%;
+        top: 25%;
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    80% {
+        left: 80%;
+        top: 45%;
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    100% {
+        left: 110%;
+        top: 75%;
+        opacity: 0.2;
+        transform: translate(-50%, -50%) scale(0.65);
+    }
+}
+
+@keyframes skyGlow {
+    0%, 100% {
+        opacity: 0.25;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Tulisan romantis */
+.message {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 35px 15px 0;
+}
+
+.message h1 {
+    font-size: clamp(23px, 4vw, 43px);
+    font-weight: normal;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    color: #f5d99b;
+
+    text-shadow:
+        0 0 10px rgba(255, 213, 130, 0.5),
+        0 0 25px rgba(255, 190, 90, 0.2);
+
+    animation: floating 3s ease-in-out infinite;
+}
+
+/* Buket bunga */
+.flower-area {
+    position: absolute;
+    left: 50%;
+    top: 51%;
+
+    transform: translate(-50%, -50%);
+
+    width: min(85vw, 480px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 2;
+    transform-origin: 50% 90%;
+
+    animation: flowerWind 5s ease-in-out infinite;
+    animation-delay: 6s;
+}
+
+/* Buket bergoyang terkena angin */
+@keyframes flowerWind {
+    0%, 100% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    20% {
+        transform: translate(-50%, -50%) rotate(-2deg);
+    }
+
+    45% {
+        transform: translate(-50%, -50%) rotate(1.5deg);
+    }
+
+    70% {
+        transform: translate(-50%, -50%) rotate(-1deg);
+    }
+}
+
+#bouquet {
+    width: 100%;
+    height: auto;
+
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+
+    filter: drop-shadow(
+        0 0 12px rgba(255, 180, 50, 0.15)
+    );
+}
+
+/* Bintang */
+.stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+
+    width: 3px;
+    height: 3px;
+
+    background: #f5d99b;
+    border-radius: 50%;
+
+    box-shadow: 0 0 8px #f5d99b;
+
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+/* Tulisan bawah */
+.footer {
+    position: relative;
+    z-index: 3;
+
+    text-align: center;
+    padding-bottom: 22px;
+}
+
+.footer h2 {
+    font-size: clamp(23px, 4vw, 34px);
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.footer p {
+    color: #938873;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 17px;
+}
+
+/* Tombol replay */
+#replay {
+    background: transparent;
+    color: #e9d19d;
+
+    border: 1px solid #65583c;
+    border-radius: 30px;
+
+    padding: 10px 22px;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#replay:hover {
+    background: rgba(220, 180, 100, 0.12);
+    border-color: #e9d19d;
+}
+
+/* Tulisan melayang */
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    .message {
+        padding-top: 65px;
+    }
+
+    .message h1 {
+        font-size: clamp(21px, 6vw, 29px);
+    }
+
+    .flower-area {
+        width: 95vw;
+        top: 51%;
+    }
+
+    .footer {
+        padding-bottom: 35px;
+    }
+
+    .scene::before {
+        width: 38vw;
+    }
+}
+
+/* Layar pendek */
+@media (max-height: 650px) {
+    .message {
+        padding-top: 15px;
+    }
+
+    .flower-area {
+        width: min(65vh, 350px);
+        top: 49%;
+    }
+
+    .footer {
+        padding-bottom: 10px;
+    }
+}
+
+/* Pengaturan pengurangan animasi */
+@media (prefers-reduced-motion: reduce) {
+    .flower-area,
+    .message h1,
+    .scene::before,
+    .scene::after,
+    .scene,
+    .star {
+        animation: none;
+    }
+}
